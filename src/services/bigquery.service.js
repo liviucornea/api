@@ -1,3 +1,4 @@
+// @ts-nocheck
 const { BigQuery } = require('@google-cloud/bigquery');
 const { env } = require('../config/env');
 
@@ -5,9 +6,7 @@ const bigquery = new BigQuery({
   projectId: env.gcpProjectId || undefined
 });
 
-/**
- * @param {{ parameter1: any; parameter2: any; parameter3: any; }} input
- */
+
 async function runCouponsForecastQuery(input) {
   const query = `
     SELECT

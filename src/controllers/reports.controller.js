@@ -5,7 +5,7 @@ const { executeCouponsForecast } = require('../services/reports.service');
 async function runCouponsForecast(req, res, next) {
   try {
     const input = validateCouponsForecast(req.body);
-
+    console.log('Received input for coupons forecast:', input);
     const result = await executeCouponsForecast(input);
 
     res.status(200).json({
