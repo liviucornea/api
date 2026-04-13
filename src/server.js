@@ -1,11 +1,20 @@
 const express = require('express');
 const cors = require('cors');
+const { reportsRouter } = require('./routes/reports.routes');
+const { env } = require('./config/env');
 
 const app = express();
 const PORT = 3001;
 
 app.use(cors());
 app.use(express.json());
+
+
+app.get('/health', (_req, res) => {
+  res.json({ success: true, message: 'API is healthy' });
+});
+
+app.use('/api/reports', reportsRouter);
 
 app.get('/clients', (req, res) => {
   res.json({
@@ -29,9 +38,8 @@ app.get('/invoices', (req, res) => {
 
 app.post('/run-script', (req, res) => {
   const params = req.body;
-
-  console.log('Received payload from Angular:', params);
-
+  console.log('request body is:', req.body);
+  //console.log('Received payload from Angular:', params);
   res.json({
     success: true,
     message: 'Mock script executed successfully',
