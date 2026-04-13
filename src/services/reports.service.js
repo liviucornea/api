@@ -1,24 +1,14 @@
 const { env } = require('../config/env');
 const { runCouponsForecastQuery } = require('./bigquery.service');
+var cuponsForecastInfoMock = require('../../src/mockDB/cuponsForecast');
 
+
+/**
+ * @param {{ parameter1: any; parameter2: any; parameter3: any; }} input
+ */
 async function executeCouponsForecast(input) {
   if (env.useMock) {
-    return {
-      mode: 'mock',
-      paramsReceived: input,
-      rows: [
-        {
-          couponType: 'A',
-          forecastMonth: '2026-04',
-          forecastValue: 125
-        },
-        {
-          couponType: 'B',
-          forecastMonth: '2026-04',
-          forecastValue: 310
-        }
-      ]
-    };
+    return cuponsForecastInfoMock;
   }
 
   const rows = await runCouponsForecastQuery(input);

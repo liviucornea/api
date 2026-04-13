@@ -5,6 +5,9 @@ const bigquery = new BigQuery({
   projectId: env.gcpProjectId || undefined
 });
 
+/**
+ * @param {{ parameter1: any; parameter2: any; parameter3: any; }} input
+ */
 async function runCouponsForecastQuery(input) {
   const query = `
     SELECT
