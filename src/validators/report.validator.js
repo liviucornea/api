@@ -2,15 +2,22 @@
 const { z } = require('zod');
 
 const couponsForecastSchema = z.object({
-  parameter1: z.string().min(1, 'parameter1 is required'),
-  parameter2: z.string().min(1, 'parameter2 is required'),
-  parameter3: z.string().min(1, 'parameter3 is required'),
-  parameter4: z.string().min(1, 'parameter4 is required'),
-  parameter5: z.string().min(1, 'parameter5 is required'),
-  parameter6: z.string().min(1, 'parameter6 is required'),
-  parameter7: z.string().min(1, 'parameter7 is required'),
-  parameter8: z.string().min(1, 'parameter8 is required'),
-  parameter9: z.string().min(1, 'parameter9 is required'),
+  new_coupon: z.string().min(1, 'new_coupon_code is required').optional(),
+  new_coupon_descr_placeholder: z.string().min(1, 'new_coupon_descr_placeholder is required'),
+  new_coupon_start_date: z.string().min(1, 'new_coupon_start_date is required'),
+  new_coupon_end_date: z.string().min(1, 'new_coupon_end_date is required'),
+  new_coupon_threshold: z.string().min(1, 'new_coupon_threshold is required'),
+  new_coupon_discount: z.string().min(1, 'new_coupon_discount is required'),
+  new_coupon_pref_only: z.string().min(1, 'new_coupon_pref_only is required'),
+  new_coupon_trend_factor: z.string().min(1, 'new_coupon_trend_factor is required'),
+  new_coupon_trend_notes: z.string().min(1, 'new_coupon_trend_notes is required'),
+  model_coupon_code: z.string().min(1, 'model_coupon_code is required'),
+  model_start_date: z.string().min(1, 'model_start_date is required'),
+  model_end_date: z.string().min(1, 'model_end_date is required'),
+  model_threshold: z.string().min(1, 'model_threshold is required'),
+  model_cap: z.string().min(1, 'model_cap is required'),
+  model_coupon_pref_only: z.string().min(1, 'model_coupon_pref_only is required'),
+  model_coupon_email_only: z.string().min(1, 'model_coupon_email_only is required'),
 });
 
 function validateCouponsForecast(payload) {
