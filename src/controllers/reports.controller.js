@@ -1,5 +1,13 @@
-const { validateCouponsForecast, validateCouponInfoQuery } = require('../validators/report.validator');
-const { executeCouponsForecast, executeCouponInfoByDate } = require('../services/reports.service');
+const {
+  validateCouponsForecast,
+  validateCouponInfoQuery,
+  validateUpdateCuponPayload,
+} = require('../validators/report.validator');
+const {
+  executeCouponsForecast,
+  executeCouponInfoByDate,
+  executeUpdateCuponData,
+} = require('../services/reports.service');
 
 // @ts-ignore
 async function runCouponsForecast(req, res, next) {
@@ -11,7 +19,7 @@ async function runCouponsForecast(req, res, next) {
     res.status(200).json({
       success: true,
       message: 'Coupons forecast executed successfully',
-      data: result
+      data: result,
     });
   } catch (error) {
     // @ts-ignore
@@ -22,7 +30,7 @@ async function runCouponsForecast(req, res, next) {
         success: false,
         message: 'Validation failed',
         // @ts-ignore
-        errors: error.issues
+        errors: error.issues,
       });
     }
 
@@ -40,7 +48,7 @@ async function getCuponInfo(req, res, next) {
     res.status(200).json({
       success: true,
       message: 'Cupon info retrieved successfully',
-      data: result
+      data: result,
     });
   } catch (error) {
     // @ts-ignore
@@ -51,7 +59,7 @@ async function getCuponInfo(req, res, next) {
         success: false,
         message: 'Validation failed',
         // @ts-ignore
-        errors: error.issues
+        errors: error.issues,
       });
     }
 
@@ -59,4 +67,33 @@ async function getCuponInfo(req, res, next) {
   }
 }
 
-module.exports = { runCouponsForecast, getCuponInfo };
+// @ts-ignore
+async function updateCupon(req, res, next) {
+  try {
+    const input = validateUpdateCuponPayload(req.body);
+    console.log('Received update-cupon request:', input);
+    const result = await executeUpdateCuponData(input);
+
+    res.status(200).json({
+      success: true,
+      message: 'Cupon update executed successfully',
+      data: result,
+    });
+  } catch (error) {
+    // @ts-ignore
+    if (error.name === 'ZodError') {
+      // @ts-ignore
+      console.error('Validation error in reports controller:', error.issues);
+      return res.status(400).json({
+        success: false,
+        message: 'Validation failed',
+        // @ts-ignore
+        errors: error.issues,
+      });
+    }
+
+    next(error);
+  }
+}
+
+module.exports = { runCouponsForecast, getCuponInfo, updateCupon };

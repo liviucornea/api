@@ -3,9 +3,8 @@ const { BigQuery } = require('@google-cloud/bigquery');
 const { env } = require('../config/env');
 
 const bigquery = new BigQuery({
-  projectId: env.gcpProjectId || undefined
+  projectId: env.gcpProjectId || undefined,
 });
-
 
 async function runCouponsForecastQuery(input) {
   const query = `
@@ -49,8 +48,8 @@ async function runCouponsForecastQuery(input) {
       model_threshold: input.model_threshold,
       model_cap: input.model_cap,
       model_coupon_pref_only: input.model_coupon_pref_only,
-      model_coupon_email_only: input.model_coupon_email_only
-    }
+      model_coupon_email_only: input.model_coupon_email_only,
+    },
   });
 
   return rows;
@@ -68,10 +67,34 @@ async function runCouponInfoByDateQuery(cuponDate) {
   const [rows] = await bigquery.query({
     query,
     location: env.bigQueryLocation,
-    params: { cuponDate }
+    params: { cuponDate },
   });
 
   return rows;
 }
 
-module.exports = { runCouponsForecastQuery, runCouponInfoByDateQuery };
+async function runUpdateCuponDataQuery(input) {
+  const procedureName = env.dataset
+    ? env.gcpProjectId
+      ? `\`${env.gcpProjectId}.${env.dataset}.UpdateCUponData\``
+      : `\`${env.dataset}.UpdateCUponData\``
+    : 'UpdateCUponData';
+
+  const query = `CALL ${procedureName}(@payload);`;
+
+  const [rows] = await bigquery.query({
+    query,
+    location: env.bigQueryLocation,
+    params: {
+      payload: input,
+    },
+  });
+
+  return rows;
+}
+
+module.exports = {
+  runCouponsForecastQuery,
+  runCouponInfoByDateQuery,
+  runUpdateCuponDataQuery,
+};
