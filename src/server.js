@@ -19,6 +19,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/reports', reportsRouter);
+app.use('/api/reports', reportsRouter);
 
 app.get('/clients', (req, res) => {
   res.json({

@@ -56,4 +56,22 @@ async function runCouponsForecastQuery(input) {
   return rows;
 }
 
-module.exports = { runCouponsForecastQuery };
+async function runCouponInfoByDateQuery(cuponDate) {
+  const procedureName = env.dataset
+    ? env.gcpProjectId
+      ? `\`${env.gcpProjectId}.${env.dataset}.GetCuponInfoByDate\``
+      : `\`${env.dataset}.GetCuponInfoByDate\``
+    : 'GetCuponInfoByDate';
+
+  const query = `CALL ${procedureName}(@cuponDate);`;
+
+  const [rows] = await bigquery.query({
+    query,
+    location: env.bigQueryLocation,
+    params: { cuponDate }
+  });
+
+  return rows;
+}
+
+module.exports = { runCouponsForecastQuery, runCouponInfoByDateQuery };

@@ -1,6 +1,7 @@
 const { env } = require('../config/env');
-const { runCouponsForecastQuery } = require('./bigquery.service');
-var cuponsForecastInfoMock = require('../../src/mockDB/cuponsForecast');
+const { runCouponsForecastQuery, runCouponInfoByDateQuery } = require('./bigquery.service');
+const cuponsForecastInfoMock = require('../../src/mockDB/cuponsForecast');
+const couponForecastList = require('../../src/mockDB/cuponForecastList');
 
 
 
@@ -19,4 +20,19 @@ async function executeCouponsForecast(input) {
   };
 }
 
-module.exports = { executeCouponsForecast };
+// @ts-ignore
+async function executeCouponInfoByDate(cuponDate) {
+  if (env.useMock) {
+    return couponForecastList;
+  }
+
+  const rows = await runCouponInfoByDateQuery(cuponDate);
+
+  return {
+    mode: 'bigquery',
+    paramsReceived: { cuponDate },
+    rows
+  };
+}
+
+module.exports = { executeCouponsForecast, executeCouponInfoByDate };

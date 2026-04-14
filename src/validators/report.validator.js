@@ -20,8 +20,16 @@ const couponsForecastSchema = z.object({
   model_coupon_email_only: z.boolean(),
 });
 
+const cuponInfoQuerySchema = z.object({
+  cuponDate: z.string().min(1, 'cuponDate is required')
+});
+
 function validateCouponsForecast(payload) {
   return couponsForecastSchema.parse(payload);
 }
 
-module.exports = { validateCouponsForecast };
+function validateCouponInfoQuery(payload) {
+  return cuponInfoQuerySchema.parse(payload);
+}
+
+module.exports = { validateCouponsForecast, validateCouponInfoQuery };
